@@ -1,0 +1,16 @@
+# Local ebook2audiobook working data
+/[Rr][Uu][Nn]/
+/[Tt][Mm][Pp]/
+/[Tt][Ee][Mm][Pp]/
+/[Qq][Uu][Ee][Uu][Ee]/
+/[Oo][Uu][Tt][Pp][Uu][Tt]/
+
+# User-supplied books, dictionaries, and voices
+/Lib/Originals/*
+!/Lib/Originals/.gitkeep
+/Lib/Books_TTS/*
+!/Lib/Books_TTS/.gitkeep
+/Lib/Pronunciations/*
+!/Lib/Pronunciations/.gitkeep
+/Lib/Extra_Voices/*
+!/Lib/Extra_Voices/.gitkeep
