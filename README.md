@@ -2,7 +2,30 @@
 
 Repair selected sentences from a saved ebook2audiobook XTTS session. The default run writes a repair manifest. Add `--apply` to regenerate audio and rebuild the audiobook.
 
-The repository includes the [full modified ebook2audiobook 26.10.1 files](compat/ebook2audiobook-26.10.1/README.md) for reproducing the pronunciation-aware conversion and repair workflow. Install the matching `core.py` and `conf.py` in ebook2audiobook before processing new books for this workflow.
+## Required ebook2audiobook Version
+
+The pronunciation-aware conversion and repair workflow uses **ebook2audiobook 26.10.1** at [upstream commit `0a98ac313ec43a470ee1e5feb13dd881ffb3e969`](https://github.com/DrewThomasson/ebook2audiobook/commit/0a98ac313ec43a470ee1e5feb13dd881ffb3e969). Install the bundled [modified `lib/core.py` and matching `lib/conf.py`](compat/ebook2audiobook-26.10.1/README.md) together in that installation. They enable the global and series pronunciation dictionaries in ebook2audiobook and connect it to the workspace layout used by this repo.
+
+### Before and After Updating ebook2audiobook
+
+- Back up the installed `lib/core.py` and `lib/conf.py` before updating. An upstream update, reset, or reinstall can replace either file.
+- Before running another conversion, compare both installed files with the bundled copies. From this repo, with `E2AB_APP_DIR` pointing to the ebook2audiobook installation root, run:
+
+  ```powershell
+  $compatLib = '.\compat\ebook2audiobook-26.10.1\lib'
+  foreach ($name in 'core.py', 'conf.py') {
+      $installed = Join-Path $env:E2AB_APP_DIR "lib\$name"
+      $bundled = Join-Path $compatLib $name
+      if ((Get-FileHash -LiteralPath $installed -ErrorAction Stop).Hash -ne
+          (Get-FileHash -LiteralPath $bundled -ErrorAction Stop).Hash) {
+          throw "$name differs from the bundled copy. Review the differences before converting."
+      }
+  }
+  ```
+
+- If the upstream revision changed, port and test the modifications against that revision before using it. The bundled replacements target the revision above.
+
+## Run the Repair Tool
 
 Set `E2AB_WORKSPACE` to the folder containing `tmp`, `Lib/Pronunciations`, `Lib/Books_TTS`, and `Output`. A script installed inside that layout can discover it automatically. Set `E2AB_APP_DIR` to the ebook2audiobook installation if it lives outside that folder.
 
