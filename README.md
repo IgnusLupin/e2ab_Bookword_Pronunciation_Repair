@@ -2,6 +2,8 @@
 
 Repair selected sentences from a saved ebook2audiobook XTTS session. The default run writes a repair manifest. Add `--apply` to regenerate audio and rebuild the audiobook.
 
+The repository includes the [full modified ebook2audiobook 26.10.1 files](compat/ebook2audiobook-26.10.1/README.md) for reproducing the pronunciation-aware conversion and repair workflow. Install the matching `core.py` and `conf.py` in ebook2audiobook before processing new books for this workflow.
+
 Set `E2AB_WORKSPACE` to the folder containing `tmp`, `Lib/Pronunciations`, `Lib/Books_TTS`, and `Output`. A script installed inside that layout can discover it automatically. Set `E2AB_APP_DIR` to the ebook2audiobook installation if it lives outside that folder.
 
 ```powershell
